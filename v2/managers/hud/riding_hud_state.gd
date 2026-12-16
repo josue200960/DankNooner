@@ -47,6 +47,12 @@ const _CHALLENGES_REFRESH_SECS := 0.25
 ## The minimap and RPM bar neon eases UI_BLUE -> UI_MAGENTA as the combo multiplier climbs to DANK.
 const _GLOW_TWEEN_SECS := 0.6
 
+## Painel admin da versão offline; criado uma vez e reaberto a cada novo jogador local.
+var _admin_panel: AdminPanel
+var _admin_panel_player: Node
+## Botões na tela, só no celular.
+var _touch_controls: TouchControls
+
 @onready var minimap: Minimap = %Minimap
 @onready var _rpm_bar: ProgressBar = %HUD_RPMProgress
 
@@ -217,7 +223,7 @@ func Enter(_state_context: StateContext):
 	_profile_card.show_save(
 		save_manager.save_slot, save_manager.current_save, save_manager.get_player_definition()
 	)
-
+	_show_admin_panel()
 
 	show_ui()
 
@@ -248,6 +254,10 @@ func Exit(_state_context: StateContext):
 	save_manager.save_item_updated.disconnect(_on_save_item_updated)
 	save_manager.leveled_up.disconnect(_on_leveled_up)
 
+	if _admin_panel != null:
+		_admin_panel.hide_panel()
+	if _touch_controls != null:
+		_touch_controls.hide()
 	hide_ui()
 
 func Physics_Update(delta: float):
@@ -545,6 +555,24 @@ func _on_loadout_pick_changed(index: int):
 ## Tap (quick in-place respawn) fired — keep "Respawning..." up briefly even for a fast tap.
 func _on_respawn_quick_fired():
 	_respawn_flash_t = _RESPAWN_QUICK_FLASH_SECS
+
+
+## Abre o painel admin ao entrar no jogo (um jogador local novo); depois só com F1.
+func _show_admin_panel() -> void:
+	if _admin_panel == null:
+		_admin_panel = AdminPanel.new()
+		_admin_panel.save_manager = save_manager
+		_admin_panel.money_given.connect(func(amount: int): pop_earned(amount, 0))
+		add_child(_admin_panel)
+	if _admin_panel_player != player_entity:
+		_admin_panel_player = player_entity
+		_admin_panel.open_panel()
+	if _touch_controls == null and OS.has_feature("mobile"):
+		_touch_controls = TouchControls.new()
+		_touch_controls.admin_pressed.connect(_admin_panel.toggle_panel)
+		add_child(_touch_controls)
+	if _touch_controls != null:
+		_touch_controls.show()
 
 
 func _on_save_item_updated(key: String, _value: Variant):

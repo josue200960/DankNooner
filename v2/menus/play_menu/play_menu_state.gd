@@ -79,6 +79,11 @@ func Enter(_state_context: StateContext):
 	_on_host_mode_selected(0)
 	_update_placeholder()
 
+	# Versão offline: sem multiplayer, e sem o bloqueio do tutorial.
+	_hide_multiplayer_ui()
+	if !save_manager.is_tutorial_complete():
+		save_manager.mark_tutorial_complete()
+
 	# Everything but the main tutorial (Advanced too) stays locked until it's been finished once.
 	var locked := !save_manager.is_tutorial_complete()
 	# On top (so MenuManager focuses it) until the tutorial's done, then last.
@@ -119,6 +124,12 @@ func Exit(_state_context: StateContext):
 	code_entry.text_changed.disconnect(_on_code_text_changed)
 	server_browser_btn.pressed.disconnect(_on_server_browser_pressed)
 	profile_card.pressed.disconnect(_on_profile_card_pressed)
+
+
+## Versão offline: some tudo que é de rede (hospedar, entrar por código, navegador de servidores).
+func _hide_multiplayer_ui() -> void:
+	for control: Control in [host_btn, join_btn, host_mode_opt, code_row, server_browser_btn]:
+		control.hide()
 
 
 func _on_profile_card_pressed():

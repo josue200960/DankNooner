@@ -16,7 +16,8 @@ enum ConnectionMode { NORAY, IP_PORT, WEBRTC, STEAM }
 @export var settings_manager: SettingsManager
 @export var level_manager: LevelManager
 @export var steam_manager: SteamManager
-@export var connection_mode: ConnectionMode = ConnectionMode.WEBRTC
+# Versão offline: ENet local (WebRTC precisa de extensão nativa no Android)
+@export var connection_mode: ConnectionMode = ConnectionMode.IP_PORT
 @export var ipport_handler: MultiplayerIPPort
 @export var webrtc_handler: MultiplayerWebRTC
 @export var steam_handler: MultiplayerSteam
