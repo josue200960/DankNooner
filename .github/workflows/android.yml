@@ -75,9 +75,13 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/debug.keystore
           GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+          GODOT_ANDROID_KEYSTORE_RELEASE_PATH: ${{ runner.temp }}/debug.keystore
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: android
         run: |
           mkdir -p v2/dist/android
-          "$HOME/godot" --headless --path v2 --export-debug "DankNoonerAndroid" dist/android/DankNooner.apk
+          # release = mais rápido e menor que o debug
+          "$HOME/godot" --headless --path v2 --export-release "DankNoonerAndroid" dist/android/DankNooner.apk
           ls -la v2/dist/android
 
       - name: upload apk

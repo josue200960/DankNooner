@@ -16,6 +16,10 @@ func _ready():
 
 ## Called by RidingHUDState on a device switch and whenever the HUD shows (bindings may have changed).
 func refresh(gamepad: bool) -> void:
+	# Celular: sem dicas de teclado/controle, os botões de toque já estão na tela.
+	if UtilsPlatform.is_mobile():
+		visible = false
+		return
 	var event := ControlBindings.event_for(action, gamepad)
 	# The slot can be cleared in Settings > Controls — nothing to prompt then.
 	visible = event != null

@@ -25,7 +25,7 @@ const AA_MODE_LABELS: Dictionary = {
 # Graphics presets, each pinning these settings. Not stored: the menu shows whichever preset the
 # current values match, else Custom. reduced_effects drops glow + shadows and culls nearer.
 const QUALITY_PRESETS: Dictionary = {
-	"low": {"resolution_scale": 0.75, "anti_aliasing": "fxaa", "reduced_effects": true},
+	"low": {"resolution_scale": 0.6, "anti_aliasing": "none", "reduced_effects": true},
 	"mid": {"resolution_scale": 1.0, "anti_aliasing": "fxaa", "reduced_effects": false},
 	"high": {"resolution_scale": 1.25, "anti_aliasing": "taa", "reduced_effects": false},
 }
@@ -63,7 +63,7 @@ var default_settings: Dictionary = {
 	"mute": false,
 	"mute_unfocused": true,
 	"mute_other_horns": false,
-	"language": OS.get_locale_language(),
+	"language": "pt",
 	"cam_mode": 0, # CameraController.CameraMode: 0 TPS near, 1 FPS, 2 TPS far. TODO make enum
 	"invert_cam": false,
 	"mouse_cam_sens": 0.5,
@@ -91,6 +91,9 @@ func _ready():
 	if OS.has_feature("web"):
 		default_settings["fullscreen_mode"] = "windowed"
 		quality = "low"
+	if UtilsPlatform.is_mobile():
+		quality = "low"
+		default_settings["traffic_density"] = 0.5
 	default_settings.merge(QUALITY_PRESETS[quality])
 
 	if default_settings["language"] not in TranslationServer.get_loaded_locales():

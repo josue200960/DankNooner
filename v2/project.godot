@@ -28,6 +28,7 @@ buses/default_bus_layout="uid://cebtmaicx3lk7"
 
 [autoload]
 
+PortugueseTranslation="*res://localization/pt_translation.gd"
 ToastPartyLib="*uid://cpgbko7ua8x40"
 UiToast="*uid://dm4shjpgdsn0n"
 Console="*uid://ouiu5xh1cs8n"
@@ -318,6 +319,17 @@ anti_aliasing/quality/use_taa=true
 occlusion_culling/use_occlusion_culling=true
 mesh_lod/lod_change/threshold_pixels=2.0
 limits/opengl/max_renderable_lights.web=16
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d.mobile=0
+anti_aliasing/quality/screen_space_aa.mobile=0
+anti_aliasing/quality/use_taa.mobile=false
+lights_and_shadows/directional_shadow/size.mobile=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality.mobile=0
+lights_and_shadows/positional_shadow/atlas_size.mobile=1024
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality.mobile=0
+mesh_lod/lod_change/threshold_pixels.mobile=6.0
+limits/opengl/max_renderable_lights.mobile=8
+limits/opengl/max_lights_per_object.mobile=4
 
 [shader_globals]
 

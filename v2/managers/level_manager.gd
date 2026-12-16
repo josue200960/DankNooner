@@ -27,6 +27,8 @@ const GAMMA_LUT_SIZE := 256
 ## reduced_effects multipliers: TreeBundle's 500m -> 300m, lightposts' 80m light fade -> 40m.
 const REDUCED_VISIBILITY_RANGE_SCALE := 0.6
 const REDUCED_LIGHT_FADE_SCALE := 0.5
+## No celular o alcance de desenho cai ainda mais (0.6 -> 0.4).
+const MOBILE_VISIBILITY_RANGE_SCALE := 0.4
 
 ## PackedScene of type LevelDefinition
 var possible_levels: Dictionary[LevelName, PackedScene] = {
@@ -213,6 +215,8 @@ func _apply_reduced_effects():
 		var fade_scale := REDUCED_LIGHT_FADE_SCALE if reduced else 1.0
 		light.distance_fade_begin = _authored(light, &"distance_fade_begin") * fade_scale
 	var range_scale := REDUCED_VISIBILITY_RANGE_SCALE if reduced else 1.0
+	if reduced and UtilsPlatform.is_mobile():
+		range_scale = MOBILE_VISIBILITY_RANGE_SCALE
 	for geometry: GeometryInstance3D in current_level.find_children("*", "GeometryInstance3D", true, false):
 		geometry.visibility_range_end = _authored(geometry, &"visibility_range_end") * range_scale
 
